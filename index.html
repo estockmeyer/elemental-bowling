@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#05060c">
+<title>⚡ Elemental Bowling</title>
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js",
+    "cannon-es": "https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/dist/cannon-es.js"
+  }
+}
+</script>
+</head>
+<body>
+<div id="app">
+  <canvas id="game"></canvas>
+
+  <div id="hud-top">
+    <div class="pill" id="frame-pill">FRAME 1 &middot; ROLL 1</div>
+    <div class="pill" id="score-pill">SCORE 0</div>
+  </div>
+
+  <div id="message"></div>
+  <div id="toast"></div>
+
+  <div id="elements"></div>
+  <div id="hint">&#9664; drag to aim &#9654; &nbsp;&middot;&nbsp; swipe up to bowl &nbsp;&middot;&nbsp; curve your swipe to hook</div>
+
+  <div id="scoreboard" class="hidden"></div>
+  <div id="fatal" class="hidden"></div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
