@@ -677,7 +677,6 @@ function applyElement() {
   ballMat.color.set(e.color);
   ballMat.emissive.set(e.emissive);
   chevMat.color.set(e.color);
-  camFovTarget = currentElement === 'laser' ? 22 : 68;
   if (currentElement !== 'laser') setTarget(null);
   updateHint();
 }
@@ -939,7 +938,6 @@ function launchBall({ speed, angle, spin }) {
   stallTimer = 0;
   bowlTimer = 0;
   state = State.BOWLING;
-  camFovTarget = 68;
   aimGroup.visible = false;
   audio.whoosh();
   showToast(`${(v * 2.237).toFixed(1)} mph`, 900);
@@ -1089,15 +1087,21 @@ const camLookTarget = new THREE.Vector3();
 
 function updateCamera(dt) {
   if (state === State.BOWLING || state === State.SETTLING) {
-    const bz = Math.max(ballBody.position.z, -14.6);
-    camPosTarget.set(ballBody.position.x * 0.55, 1.05, bz + 2.6);
-    camLookTarget.set(ballBody.position.x * 0.8, 0.2, Math.min(ballBody.position.z - 2, -4));
+    // chase the ball down the lane and punch the zoom in as it nears the deck
+    const t = clamp(ballBody.position.z / PIN_Z, 0, 1); // 0 = foul line, 1 = at the pins
+    const bz = Math.max(ballBody.position.z, -15.9);
+    camPosTarget.set(ballBody.position.x * 0.55, 1.05 - 0.3 * t, bz + 2.5);
+    const lookZ = Math.max(Math.min(ballBody.position.z - 2, -4), PIN_Z - 0.5);
+    camLookTarget.set(ballBody.position.x * 0.8, 0.22, lookZ);
+    camFovTarget = 68 - 30 * t;
   } else if (currentElement === 'laser' && state === State.AIM) {
     camPosTarget.set(0, 1.35, 1.9);
     camLookTarget.set(0, 0.22, PIN_Z);
+    camFovTarget = 22;
   } else {
     camPosTarget.set(aimX * 0.4, 1.55, 1.9);
     camLookTarget.set(aimX * 0.7, 0.25, -6);
+    camFovTarget = 68;
   }
   const k = 1 - Math.exp(-6 * dt);
   camera.position.lerp(camPosTarget, k);
